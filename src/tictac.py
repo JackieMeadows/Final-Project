@@ -1,7 +1,7 @@
 import pygame
 
 pygame.init()
-display = pygame.display.set_mode((800, 600))
+display = pygame.display.set_mode((500, 500))
 display.fill("black")
 running = True
 
@@ -17,11 +17,11 @@ def game_board():
 game_board()
 
 while running:
-    for event in pygame.eventget():
+    for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
 
-        # mouse clicks
+        # button clicks
         if event.type == pygame.MOUSEBUTTONDOWN:
             pass
 
