@@ -38,7 +38,7 @@ def board_sections():
 
     #first row
     top_left_box = pygame.Rect(100, 100, 100, 100)
-    top_mid_box = pygame.Rect(200, 200, 100, 100)
+    top_mid_box = pygame.Rect(200, 100, 100, 100)
     top_right_box = pygame.Rect(300, 100, 100, 100)
 
     #second row
@@ -48,7 +48,7 @@ def board_sections():
 
     #third row
     bottom_left_box = pygame.Rect(100, 300, 100, 100)
-    bottom_mid_box = pygame.Rect(200, 200, 100, 100)
+    bottom_mid_box = pygame.Rect(200, 300, 100, 100)
     bottom_right_box = pygame.Rect(300, 300, 100, 100)
 
 def place_XO(mousex, mousey):
