@@ -105,6 +105,8 @@ while running:
             elif inside_or_not(bottom_right_box, mousex, mousey):
                 place_XO(bottom_right_box.x, bottom_right_box.y)
 
+            turn = 'O' if turn == 'X' else 'X'
+
 
     pygame.display.update()
 
