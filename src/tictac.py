@@ -85,7 +85,7 @@ def board_reset():
              ['', '', ''],
              ['', '', ''],]
 
-def text_display(win_or_draw, player):
+def text_display(win_or_draw, player, win_info):
     display_text = ''
     
     if win_or_draw == "win":
@@ -96,15 +96,26 @@ def text_display(win_or_draw, player):
     font_path = Path(__file__).resolve().parent / "PixelText.ttf"
     font = pygame.font.Font(str(font_path), 30)
     text = font.render(display_text, True, "green")
+    strike(win_info)
     display.blit(text, (100, 430))
     pygame.display.update()
     time.sleep(3)
     board_reset()
 
+def calc_mid_coords(row_col_num):
+    return (row_col_num + 1) * 100 + 50
+
 def strike(win_info):
     if win_info["row_col_win"] == "row":
-        pygame.draw.line(display, "red", pygame.Vector2(100, ((win_info["row_col_num"] + 1) * 100) + 50),
-                         pygame.Vector2(400, ((win_info["row_col_num"] + 1) * 100) + 50), 10)
+        y_coord = calc_mid_coords(win_info["row_col_num"])
+        pygame.draw.line(display, "red", pygame.Vector2(100, y_coord) + 50), pygame.Vector2(400, y_coord, 5)
+    elif win_info["row_col_win"] == "col":
+        x_coord = calc_mid_coords(win_info["row_col_num"])
+        pygame.draw.line(display, "red", pygame.Vector2(x_coord, 100), pygame.Vector2(x_coord, 400), 5)
+    elif win_info["row_col_win"] == "main":
+        pygame.draw.line(display, "red", pygame.Vector2(100, 100), pygame.Vector2(400, 400), 5)
+    elif win_info["row_col_win"] == "off":
+        pygame.draw.line(display, "red", pygame.Vector2(400, 100), pygame.Vector2(100, 400), 5)
 
 def who_won():
     board_array = np.array(board)
@@ -147,10 +158,10 @@ def who_won():
 
     if full_board and not winner:
         #draw
-        text_display
+        text_display("draw", "", {})
 
     if winner:
-        text_display("win", winner)
+        text_display("win", winner, win_info)
 
 game_board()
 board_sections()
