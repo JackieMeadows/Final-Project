@@ -3,6 +3,8 @@ import numpy as np
 import time
 from pathlib import Path
 
+display = pygame.display.set_mode((500, 500))
+
 def game_board():
     #vertical
     pygame.draw.line(display, "green", pygame.Vector2(200, 100), pygame.Vector2(200, 400), 10)
