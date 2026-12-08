@@ -85,18 +85,28 @@ def board_reset():
              ['', '', ''],
              ['', '', ''],]
 
+def player_turn():
+    display.fill("black", (90, 420, 320, 50))
+    font_path = Path(__file__).resolve().parent / "PixelText.ttf"
+    font = pygame.font.Font(str(font_path), 30)
+    text = font.render(f"Player {turn}'s turn", True, "green")
+    display.blit(text, (100, 430))
+    
+
 def text_display(win_or_draw, player, win_info):
+    display.fill("black", (90, 420, 320, 50))
     display_text = ''
     
     if win_or_draw == "win":
         display_text = f"{player} Won!"
+        strike(win_info)
     elif win_or_draw == "draw":
         display_text = "This game is a draw!"
 
     font_path = Path(__file__).resolve().parent / "PixelText.ttf"
     font = pygame.font.Font(str(font_path), 30)
     text = font.render(display_text, True, "green")
-    strike(win_info)
+
     display.blit(text, (100, 430))
     pygame.display.update()
     time.sleep(3)
@@ -108,7 +118,7 @@ def calc_mid_coords(row_col_num):
 def strike(win_info):
     if win_info["row_col_win"] == "row":
         y_coord = calc_mid_coords(win_info["row_col_num"])
-        pygame.draw.line(display, "red", pygame.Vector2(100, y_coord) + 50), pygame.Vector2(400, y_coord, 5)
+        pygame.draw.line(display, "red", pygame.Vector2(100, y_coord), pygame.Vector2(400, y_coord), 5)
     elif win_info["row_col_win"] == "col":
         x_coord = calc_mid_coords(win_info["row_col_num"])
         pygame.draw.line(display, "red", pygame.Vector2(x_coord, 100), pygame.Vector2(x_coord, 400), 5)
@@ -159,14 +169,22 @@ def who_won():
     if full_board and not winner:
         #draw
         text_display("draw", "", {})
+        return True
 
     if winner:
         text_display("win", winner, win_info)
+        return True
+
+    return False
 
 game_board()
 board_sections()
 
 while running:
+    font_path = Path(__file__).resolve().parent / "PixelText.ttf"
+    font = pygame.font.Font(str(font_path), 50)
+    text = font.render("Tic-Tac-Toe", True, "green")
+    display.blit(text, (120, 20))
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
@@ -231,7 +249,7 @@ while running:
                 who_won()
                 alternate_turns()
 
-
+    player_turn()
     pygame.display.update()
 
 pygame.quit()
