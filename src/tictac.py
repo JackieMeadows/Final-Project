@@ -76,6 +76,14 @@ def alternate_turns():
     turn = 'O' if turn == 'X' else 'X'
 
 def board_reset():
+    display.fill("black")
+    game_board()
+    board_sections()
+    global board
+
+    board = [['', '', ''],
+             ['', '', ''],
+             ['', '', ''],]
 
 def who_won():
     board_array = np.array(board)
@@ -110,7 +118,7 @@ def who_won():
         #draw
         font = pygame.font.Font('PixelfySans-VariableFont_wght (2).ttf', 16)
         text = font.render("This game is a draw!", True, "green")
-        screen.blit(text, (230, 450))
+        display.blit(text, (230, 450))
         pygame.display.update()
         time.sleep(3)
 
