@@ -17,3 +17,6 @@ def calc_mid_coords(row_col_num):
 
 def inside_or_not(section, mousex, mousey):
     return section.collidepoint(mousex, mousey)
+
+if __name__ == "__main__":
+    main()
