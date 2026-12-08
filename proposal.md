@@ -4,33 +4,32 @@
 https://github.com/JackieMeadows/Proposal.git
 
 ## Description
-Tic-Tac-Toe game for two players.
+Retro-style Tic-Tac-Toe game for two players.
 
 ## Features
-- Player One and Player Two
-	- By typing in the object, you can search for it and its description
-- Visual board
-	- A picture of a tic-tac-toe board that updates with every play
-- Winning text
-	- Code that calculates who won and displays the text of who won
-
+- Player Tracking
+	- The computer keeps track and announces whose turn it is
+- Winning and Striking
+	- When a player wins, a line is drawn across the board, and the game announces the winner and resets the board automatically after a few seconds. If no one wins, it announces a draw and clears the board after a few seconds.
+- Text and Style
+	- The game features a retro style with pixelated text and neon colors
 ## Challenges
-- Find ways of updating the visual board as plays are made
-- Keeping track of who is winning based on possible combinations, and any other combination is a tie
-- Finding a way of resetting the "board"
+- Keeping track of whose turn it is
+- Announcing the winner
+- Adding visual effects like striking the game with the winning combination
 
 ## Outcomes
 Ideal Outcome:
-- People run the code and hit a "Play" button for an empty tic-tac-toe board to appear
-- Players type a number from 1-8 that corresponds to a square on the board
-- After a game, the screen displays either "Player One Wins!", "Player Two Wins!", or "It's A Tie!"
-- Then players can hit a "Reset" button that resets the board, or a "Quit" button that exits the game
+- People run the code and click a start button to make the tic-tac-toe board appear
+- Players click the square and the X or O appears there
+- The game has a fun style and not just black and white with basic text
+- Then players can hit a "Reset" button that resets the board
 
 Minimal Viable Outcome:
 - People run the code and an empty tic-tac-toe board appears
-- Players type a number from 1-8 that corresponds with a square on the board
-- After a game, the screen displays either "Player One Wins!", "Player Two Wins!", or "It's A Tie!"
-- The game then ends after players hit "Quit"
+- Players click the square and a dot or cross appears there
+- The game has two basic but fun colors, regular text style
+- The game resets automatically
 
 ## Milestones
 
