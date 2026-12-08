@@ -13,5 +13,6 @@
 ## Future improvements:
 ### For future improvements, I will add a start menu and a button to reset the game, instead of it automatically being done for you after a few seconds
 
-## YouTube Demonstration:
+## YouTube Demonstration & Repository Link:
 ### https://youtube.com/shorts/MYWHB2pufbc
+### https://github.com/JackieMeadows/Final-Project.git
