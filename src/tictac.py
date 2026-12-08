@@ -18,7 +18,6 @@ board = [['', '', ''],
          ['', '', ''],
          ['', '', ''],]
 
-
 turn = 'X'
 
 def game_board():
@@ -86,6 +85,22 @@ def board_reset():
              ['', '', ''],
              ['', '', ''],]
 
+def text_display(win_or_draw, player):
+    display_text = ''
+    
+    if win_or_draw == "win":
+        display_text = f"{player} won!"
+    elif win_or_draw == "draw":
+        display_text = "This game is a draw!"
+
+    font_path = Path(__file__).resolve().parent / "PixelText.ttf"
+    font = pygame.font.Font(str(font_path), 30)
+    text = font.render(display_text, True, "green")
+    display.blit(text, (100, 430))
+    pygame.display.update()
+    time.sleep(3)
+    board_reset()
+
 def who_won():
     board_array = np.array(board)
     winner = ''
@@ -117,13 +132,10 @@ def who_won():
 
     if full_board and not winner:
         #draw
-        font_path = Path(__file__).resolve().parent / "PixelText.ttf"
-        font = pygame.font.Font(str(font_path), 30)
-        text = font.render("This game is a draw!", True, "green")
-        display.blit(text, (100, 430))
-        pygame.display.update()
-        time.sleep(3)
-        board_reset()
+        text_display
+
+    if winner:
+        text_display("win", winner)
 
 game_board()
 board_sections()
