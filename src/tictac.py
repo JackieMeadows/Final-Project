@@ -89,7 +89,7 @@ def text_display(win_or_draw, player):
     display_text = ''
     
     if win_or_draw == "win":
-        display_text = f"{player} won!"
+        display_text = f"{player} Won!"
     elif win_or_draw == "draw":
         display_text = "This game is a draw!"
 
@@ -100,6 +100,11 @@ def text_display(win_or_draw, player):
     pygame.display.update()
     time.sleep(3)
     board_reset()
+
+def strike(win_info):
+    if win_info["row_col_win"] == "row":
+        pygame.draw.line(display, "red", pygame.Vector2(100, ((win_info["row_col_num"] + 1) * 100) + 50),
+                         pygame.Vector2(400, ((win_info["row_col_num"] + 1) * 100) + 50), 10)
 
 def who_won():
     board_array = np.array(board)
@@ -127,6 +132,16 @@ def who_won():
             win_info["row_col_num"] = col
             win_info["row_col_win"] = "col"
 
+    #diagonal win
+    main_diagonal = board_array.diagonal()
+    off_diagonal = np.fliplr(board_array).diagonal()
+
+    if (len(set(main_diagonal)) == 1 and set(main_diagonal) != {''}):
+        winner = main_diagonal[0]
+        win_info["row_col_win"] = "main"
+    elif(len(set(off_diagonal)) == 1 and set(off_diagonal) != {''}):
+        winner = off_diagonal[0]
+        win_info["row_col_win"] = "off"
 
     full_board = True if '' not in board_array.flatten() else False
 
