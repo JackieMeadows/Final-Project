@@ -1,6 +1,7 @@
 import pygame
 import numpy as np
 import time
+from pathlib import Path
 
 pygame.init()
 display = pygame.display.set_mode((500, 500))
@@ -97,7 +98,7 @@ def who_won():
     for row in range(0, 3):
         if winner: break
 
-        if(len(set(board_array[0,:])) == 1 and set(board_array[row, :]) != {''}):
+        if(len(set(board_array[row,:])) == 1 and set(board_array[row, :]) != {''}):
             winner = board_array[row, 0]
             win_info["row_col_num"] = row
             win_info["row_col_win"] = "row"
@@ -116,11 +117,13 @@ def who_won():
 
     if full_board and not winner:
         #draw
-        font = pygame.font.Font('PixelfySans-VariableFont_wght (2).ttf', 16)
+        font_path = Path(__file__).resolve().parent / "PixelText.ttf"
+        font = pygame.font.Font(str(font_path), 30)
         text = font.render("This game is a draw!", True, "green")
-        display.blit(text, (230, 450))
+        display.blit(text, (100, 430))
         pygame.display.update()
         time.sleep(3)
+        board_reset()
 
 game_board()
 board_sections()
@@ -135,52 +138,59 @@ while running:
             mousex = event.pos[0]
             mousey = event.pos[1]
 
+            marked = False
+
             #placing X's or O's
             if inside_or_not(top_left_box, mousex, mousey) and not board[0][0]:
                 place_XO(top_left_box.x, top_left_box.y)
                 board[0][0] = turn
-                alternate_turns()
+                marked = True
 
             elif inside_or_not(top_mid_box, mousex, mousey) and not board[0][1]:
                 place_XO(top_mid_box.x, top_mid_box.y)
                 board[0][1] = turn
-                alternate_turns()
+                marked = True
+
 
             elif inside_or_not(top_right_box, mousex, mousey) and not board[0][2]:
                 place_XO(top_right_box.x, top_right_box.y)
                 board[0][2] = turn
-                alternate_turns()
+                marked = True
 
 
             elif inside_or_not(mid_left_box, mousex, mousey) and not board[1][0]:
                 place_XO(mid_left_box.x, mid_left_box.y)
                 board[1][0] = turn
-                alternate_turns()
+                marked = True
 
             elif inside_or_not(mid_mid_box, mousex, mousey) and not board[1][1]:
                 place_XO(mid_mid_box.x, mid_mid_box.y)
                 board[1][1] = turn
-                alternate_turns()
+                marked = True
 
             elif inside_or_not(mid_right_box, mousex, mousey) and not board[1][2]:
                 place_XO(mid_right_box.x, mid_right_box.y)
                 board[1][2] = turn
-                alternate_turns()
+                marked = True
 
 
             elif inside_or_not(bottom_left_box, mousex, mousey) and not board[2][0]:
                 place_XO(bottom_left_box.x, bottom_left_box.y)
                 board[2][0] = turn
-                alternate_turns()
+                marked = True
 
             elif inside_or_not(bottom_mid_box, mousex, mousey) and not board[2][1]:
                 place_XO(bottom_mid_box.x, bottom_mid_box.y)
                 board[2][1] = turn
-                alternate_turns()
+                marked = True
 
             elif inside_or_not(bottom_right_box, mousex, mousey) and not board[2][2]:
                 place_XO(bottom_right_box.x, bottom_right_box.y)
                 board[2][2] = turn
+                marked = True
+            
+            if marked:
+                who_won()
                 alternate_turns()
 
 
