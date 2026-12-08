@@ -1,4 +1,6 @@
 import pygame
+import numpy as np
+import time
 
 pygame.init()
 display = pygame.display.set_mode((500, 500))
@@ -8,6 +10,13 @@ running = True
 # X's and O's
 x_img = pygame.image.load("X.png")
 o_img = pygame.image.load("O.png")
+
+
+# tracking filled positions
+board = [['', '', ''],
+         ['', '', ''],
+         ['', '', ''],]
+
 
 turn = 'X'
 
@@ -62,6 +71,49 @@ def place_XO(mousex, mousey):
 def inside_or_not(section, mousex, mousey):
     return section.collidepoint(mousex, mousey)
 
+def alternate_turns():
+    global turn
+    turn = 'O' if turn == 'X' else 'X'
+
+def board_reset():
+
+def who_won():
+    board_array = np.array(board)
+    winner = ''
+    win_info = {
+        "row_col_num": -1,
+        "row_col_win": ""
+    }
+
+    #horizontal win
+    for row in range(0, 3):
+        if winner: break
+
+        if(len(set(board_array[0,:])) == 1 and set(board_array[row, :]) != {''}):
+            winner = board_array[row, 0]
+            win_info["row_col_num"] = row
+            win_info["row_col_win"] = "row"
+
+    #vertical win
+    for col in range(0,3):
+        if winner: break
+
+        if(len(set(board_array[:, col])) == 1 and set(board_array[:, col]) != {''}):
+            winner = board_array[0, col]
+            win_info["row_col_num"] = col
+            win_info["row_col_win"] = "col"
+
+
+    full_board = True if '' not in board_array.flatten() else False
+
+    if full_board and not winner:
+        #draw
+        font = pygame.font.Font('PixelfySans-VariableFont_wght (2).ttf', 16)
+        text = font.render("This game is a draw!", True, "green")
+        screen.blit(text, (230, 450))
+        pygame.display.update()
+        time.sleep(3)
+
 game_board()
 board_sections()
 
@@ -76,36 +128,52 @@ while running:
             mousey = event.pos[1]
 
             #placing X's or O's
-            if inside_or_not(top_left_box, mousex, mousey):
+            if inside_or_not(top_left_box, mousex, mousey) and not board[0][0]:
                 place_XO(top_left_box.x, top_left_box.y)
+                board[0][0] = turn
+                alternate_turns()
 
-            elif inside_or_not(top_mid_box, mousex, mousey):
+            elif inside_or_not(top_mid_box, mousex, mousey) and not board[0][1]:
                 place_XO(top_mid_box.x, top_mid_box.y)
+                board[0][1] = turn
+                alternate_turns()
 
-            elif inside_or_not(top_right_box, mousex, mousey):
+            elif inside_or_not(top_right_box, mousex, mousey) and not board[0][2]:
                 place_XO(top_right_box.x, top_right_box.y)
+                board[0][2] = turn
+                alternate_turns()
 
 
-            elif inside_or_not(mid_left_box, mousex, mousey):
+            elif inside_or_not(mid_left_box, mousex, mousey) and not board[1][0]:
                 place_XO(mid_left_box.x, mid_left_box.y)
+                board[1][0] = turn
+                alternate_turns()
 
-            elif inside_or_not(mid_mid_box, mousex, mousey):
+            elif inside_or_not(mid_mid_box, mousex, mousey) and not board[1][1]:
                 place_XO(mid_mid_box.x, mid_mid_box.y)
+                board[1][1] = turn
+                alternate_turns()
 
-            elif inside_or_not(mid_right_box, mousex, mousey):
+            elif inside_or_not(mid_right_box, mousex, mousey) and not board[1][2]:
                 place_XO(mid_right_box.x, mid_right_box.y)
+                board[1][2] = turn
+                alternate_turns()
 
 
-            elif inside_or_not(bottom_left_box, mousex, mousey):
+            elif inside_or_not(bottom_left_box, mousex, mousey) and not board[2][0]:
                 place_XO(bottom_left_box.x, bottom_left_box.y)
+                board[2][0] = turn
+                alternate_turns()
 
-            elif inside_or_not(bottom_mid_box, mousex, mousey):
+            elif inside_or_not(bottom_mid_box, mousex, mousey) and not board[2][1]:
                 place_XO(bottom_mid_box.x, bottom_mid_box.y)
+                board[2][1] = turn
+                alternate_turns()
 
-            elif inside_or_not(bottom_right_box, mousex, mousey):
+            elif inside_or_not(bottom_right_box, mousex, mousey) and not board[2][2]:
                 place_XO(bottom_right_box.x, bottom_right_box.y)
-
-            turn = 'O' if turn == 'X' else 'X'
+                board[2][2] = turn
+                alternate_turns()
 
 
     pygame.display.update()
