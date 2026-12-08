@@ -2,6 +2,7 @@ import pygame
 import numpy as np
 import time
 from pathlib import Path
+from project import game_board, calc_mid_coords, inside_or_not
 
 pygame.init()
 display = pygame.display.set_mode((500, 500))
@@ -19,15 +20,6 @@ board = [['', '', ''],
          ['', '', ''],]
 
 turn = 'X'
-
-def game_board():
-    #vertical
-    pygame.draw.line(display, "green", pygame.Vector2(200, 100), pygame.Vector2(200, 400), 10)
-    pygame.draw.line(display, "green", pygame.Vector2(300, 100), pygame.Vector2(300, 400), 10)
-
-    #horizontal
-    pygame.draw.line(display, "green", pygame.Vector2(100, 200), pygame.Vector2(400, 200), 10)
-    pygame.draw.line(display, "green", pygame.Vector2(100, 300), pygame.Vector2(400, 300), 10)
 
 def board_sections():
     #first row
@@ -67,9 +59,6 @@ def place_XO(mousex, mousey):
         display.blit(x_img, position)
     elif turn == 'O':
         display.blit(o_img, position)
-
-def inside_or_not(section, mousex, mousey):
-    return section.collidepoint(mousex, mousey)
 
 def alternate_turns():
     global turn
@@ -111,9 +100,6 @@ def text_display(win_or_draw, player, win_info):
     pygame.display.update()
     time.sleep(3)
     board_reset()
-
-def calc_mid_coords(row_col_num):
-    return (row_col_num + 1) * 100 + 50
 
 def strike(win_info):
     if win_info["row_col_win"] == "row":
