@@ -2,7 +2,7 @@
 ### by Jackie Meadows
 
 ## What it is:
-###A simple two-player game with a 3x3 board. The first person to mark three boxes in a row (either diagonally, vertically, or horizontally) wins!
+### A simple two-player game with a 3x3 board. The first person to mark three boxes in a row (either diagonally, vertically, or horizontally) wins!
 
 ## Files:
 ### The src folder contains all the necessary files for the game: The O.png file has the image for the O, the X.png has an image for the X, the PixelText.ttf folder has the font for the game, the actual game is in the tictac.py folder, the proposal folder has the inital proposal of the game, and finally the README.md folder you are currently reading!
